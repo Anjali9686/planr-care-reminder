@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — PlantCare</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/plantcare-icon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-showcase">
+      <a href="/index.html" class="brand" style="color: #FFFFFF;">
+        <img src="/assets/icons/plantcare-icon.svg" alt="PlantCare" class="brand-icon" />
+        <span>PlantCare</span>
+      </a>
+
+      <div class="auth-showcase-body">
+        <h1>Welcome back to your thriving indoor &amp; outdoor garden.</h1>
+        <p>Check today's watering schedule, clear overdue tasks, and keep every leaf healthy with personalized reminders.</p>
+        <ul class="auth-showcase-points">
+          <li>✓ Live SQLite-backed dashboard &amp; calendar</li>
+          <li>✓ Timezone-aware due &amp; overdue classification</li>
+          <li>✓ Automatic next-cycle recurring tasks</li>
+        </ul>
+      </div>
+
+      <div style="font-size: 0.85rem; color: #B9DEC5;">
+        <a href="/index.html" style="color: #FFFFFF; text-decoration: underline;">← Back to Home</a>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <h2>Log in to PlantCare</h2>
+        <p class="auth-card-subtitle">Enter your account credentials to continue.</p>
+
+        <div id="authAlert" class="alert alert-error" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email" />
+            <div class="field-error" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password" />
+              <button type="button" class="toggle-password-btn" data-toggle-password="password" aria-label="Show password">Show</button>
+            </div>
+            <div class="field-error" id="passwordError"></div>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Log In</button>
+        </form>
+
+        <div class="demo-box">
+          <div>
+            <strong>Demo Garden:</strong><br />
+            <span>demo@plantcare.local / PlantCare123!</span>
+          </div>
+          <button type="button" id="fillDemoBtn" class="btn btn-secondary btn-sm">Fill Demo</button>
+        </div>
+
+        <p class="auth-footer-note">
+          New to PlantCare? <a href="/register.html"><strong>Create an account</strong></a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

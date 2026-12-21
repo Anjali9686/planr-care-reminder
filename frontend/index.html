@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantCare — Smart Plant Care Reminder & Garden Planner</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/plantcare-icon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="container landing-nav-inner">
+      <a href="/index.html" class="brand">
+        <img src="/assets/icons/plantcare-icon.svg" alt="PlantCare Logo" class="brand-icon" />
+        <span>PlantCare</span>
+      </a>
+
+      <nav class="landing-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#benefits">Benefits</a>
+      </nav>
+
+      <div class="landing-actions" id="landingAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">🌿 Smart Botanical Care Companion</div>
+          <h1 class="hero-title">Keep every plant <span>thriving on time</span>, effortlessly.</h1>
+          <p class="hero-subtitle">
+            Organize your indoor and outdoor collection, schedule watering, fertilizing, pruning, and repotting reminders, and get timezone-aware due &amp; overdue alerts backed by a real database.
+          </p>
+          <div class="hero-cta-group">
+            <a href="/register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+            <a href="/login.html" class="btn btn-secondary btn-lg">Sign In to Garden</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>7+ Starter Plants</strong>
+              <span>Money Plant, Tulsi, Aloe Vera &amp; more</span>
+            </div>
+            <div class="hero-metric">
+              <strong>Auto-Recurring</strong>
+              <span>Daily, weekly &amp; monthly schedules</span>
+            </div>
+            <div class="hero-metric">
+              <strong>Live Alerts</strong>
+              <span>Backend scheduler &amp; browser notifications</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <img src="/assets/images/hero-garden.svg" alt="PlantCare dashboard and indoor plants illustration" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Features</div>
+          <h2 class="section-title">Everything your home garden needs in one place</h2>
+          <p class="section-desc">Built with real-time SQLite persistence, timezone-accurate reminders, and an intuitive botanical calendar.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🪴</div>
+            <h3>Plant Collection Manager</h3>
+            <p>Track species, categories, care notes, date added, and custom photos. Search and filter effortlessly or seed sample plants in one click.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⏰</div>
+            <h3>Smart Recurring Reminders</h3>
+            <p>Schedule watering, fertilizing, pruning, leaf cleaning, repotting, or custom routines with daily, weekly, or monthly auto-rescheduling.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Interactive Care Calendar</h3>
+            <p>Visualize your entire month at a glance with color-coded upcoming, due, overdue, and completed tasks. Click any day to take action.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🔔</div>
+            <h3>Persistent Notification Center</h3>
+            <p>A dedicated backend scheduler monitors due times in your timezone without duplicate alerts, paired with browser push notifications.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Live Garden Dashboard</h3>
+            <p>See accurate totals for plants, due-today routines, overdue tasks, and completed care milestones directly from the database.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Private &amp; Secure Accounts</h3>
+            <p>Password hashing with bcrypt and token-authenticated REST APIs ensure your plants and schedules stay strictly yours.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">How It Works</div>
+          <h2 class="section-title">From setup to blooming in three simple steps</h2>
+          <p class="section-desc">Start tracking your plants in under a minute with zero configuration overhead.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Create Your Account</h3>
+            <p>Register with your local timezone so every due and overdue reminder aligns accurately with your daily routine.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Add or Seed Your Plants</h3>
+            <p>Catalog your plants with species, category, and care notes, or load our 7 curated starter plants like Tulsi and Money Plant.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Stay Ahead of Every Task</h3>
+            <p>Receive timely due alerts, mark tasks completed with one tap, and let recurring reminders schedule the next cycle automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Why PlantCare</div>
+          <h2 class="section-title">Designed for reliability, clarity, and healthier plants</h2>
+          <p class="section-desc">Never forget a thirsty Peace Lily or overwater a Snake Plant again.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div>
+              <h3>No Missed or Duplicate Alerts</h3>
+              <p>Our server-side scheduler marks each alerted task atomically so you get reminded once when due, even if your browser was closed.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div>
+              <h3>Timezone-Accurate Classification</h3>
+              <p>Tasks dynamically classify as Upcoming, Due, or Overdue relative to your configured timezone and never get stuck in stale states.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div>
+              <h3>Works Even Without Push Permission</h3>
+              <p>If browser notifications are denied or unavailable, your Dashboard and Notification Center still display every due and overdue task.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div>
+              <h3>Responsive Everywhere</h3>
+              <p>Check your watering queue from a desktop monitor, tablet, or smartphone beside your balcony garden.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a href="/index.html" class="brand" style="color: #FFFFFF;">
+          <img src="/assets/icons/plantcare-icon.svg" alt="PlantCare Logo" class="brand-icon" />
+          <span>PlantCare</span>
+        </a>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="/login.html">Login</a>
+          <a href="/register.html">Register</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>PlantCare — Full-Stack Plant Care Reminder Application</span>
+        <span>Built with Express.js, SQLite &amp; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    (function () {
+      const token = localStorage.getItem('plantcare_token');
+      const actions = document.getElementById('landingAuthActions');
+      if (token && actions) {
+        actions.innerHTML = '<a href="/dashboard.html" class="btn btn-primary btn-sm">Go to Dashboard</a>';
+      }
+    })();
+  </script>
+</body>
+</html>

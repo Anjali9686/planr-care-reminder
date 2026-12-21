@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" fill="none">
+  <rect width="520" height="400" rx="28" fill="#EAF4EC"/>
+  <circle cx="380" cy="110" r="88" fill="#D5EBDC"/>
+  <circle cx="130" cy="300" r="72" fill="#DDF0E2"/>
+  <rect x="44" y="48" width="220" height="86" rx="16" fill="#FFFFFF" stroke="#DCE7DF"/>
+  <circle cx="78" cy="91" r="20" fill="#EAF4EC"/>
+  <path d="M78 100V80" stroke="#216044" stroke-width="3" stroke-linecap="round"/>
+  <path d="M78 88C68 88 64 81 66 73C74 73 78 79 78 88Z" fill="#2E7D57"/>
+  <path d="M78 85C88 85 92 78 90 70C82 70 78 76 78 85Z" fill="#216044"/>
+  <rect x="110" y="75" width="122" height="10" rx="5" fill="#24372C"/>
+  <rect x="110" y="95" width="84" height="8" rx="4" fill="#8EA697"/>
+  <rect x="276" y="258" width="202" height="92" rx="16" fill="#FFFFFF" stroke="#DCE7DF"/>
+  <rect x="296" y="278" width="16" height="16" rx="5" fill="#D97706"/>
+  <rect x="322" y="280" width="130" height="10" rx="5" fill="#24372C"/>
+  <rect x="296" y="308" width="16" height="16" rx="5" fill="#216044"/>
+  <rect x="322" y="310" width="106" height="10" rx="5" fill="#6B8275"/>
+  <!-- Center Monstera / Indoor Pot -->
+  <path d="M188 262H312L296 346H204L188 262Z" fill="#C97B57"/>
+  <rect x="178" y="246" width="144" height="22" rx="11" fill="#B56845"/>
+  <path d="M250 246C228 192 184 156 142 154C146 202 194 238 250 246Z" fill="#216044"/>
+  <path d="M250 246C272 186 322 146 368 142C360 198 310 238 250 246Z" fill="#2E7D57"/>
+  <path d="M246 246C236 170 250 102 276 72C296 122 284 192 246 246Z" fill="#3D9465"/>
+  <path d="M204 202C184 196 174 188 164 176" stroke="#EAF4EC" stroke-width="5" stroke-linecap="round"/>
+  <path d="M302 194C320 186 332 178 342 168" stroke="#EAF4EC" stroke-width="5" stroke-linecap="round"/>
+</svg>

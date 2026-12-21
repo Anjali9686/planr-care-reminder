@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Reminders — PlantCare</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/plantcare-icon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <a href="/dashboard.html" class="brand">
+            <img src="/assets/icons/plantcare-icon.svg" alt="PlantCare" class="brand-icon" />
+            <span>PlantCare</span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+          <a href="/dashboard.html" class="nav-item">
+            <span class="nav-item-left"><span>🏡</span> Dashboard</span>
+          </a>
+          <a href="/plants.html" class="nav-item">
+            <span class="nav-item-left"><span>🪴</span> My Plants</span>
+          </a>
+          <a href="/reminders.html" class="nav-item active">
+            <span class="nav-item-left"><span>⏰</span> My Reminders</span>
+          </a>
+          <a href="/calendar.html" class="nav-item">
+            <span class="nav-item-left"><span>📅</span> Care Calendar</span>
+          </a>
+          <a href="/notifications.html" class="nav-item">
+            <span class="nav-item-left"><span>🔔</span> Notifications</span>
+            <span class="nav-badge" id="sidebarNotifBadge" style="display: none;">0</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar" id="userAvatar">P</div>
+          <div class="user-mini-meta">
+            <div class="user-mini-name" id="sidebarUserName">Loading...</div>
+            <div class="user-mini-email" id="sidebarUserEmail"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="logoutBtn">Log Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰ Menu</button>
+          <h1 class="page-title">Care Reminders</h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="/calendar.html" class="btn btn-outline btn-sm">📅 Calendar View</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="remindersAlert" class="alert alert-error" role="alert"></div>
+
+        <div class="reminders-layout">
+          <!-- Add / Edit Reminder Panel -->
+          <section class="panel" id="addReminderPanel">
+            <div class="panel-header">
+              <h2 class="panel-title" id="reminderFormTitle">Add Care Reminder</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="resetReminderFormBtn" style="display: none;">New</button>
+            </div>
+
+            <div id="reminderFormAlert" class="alert alert-error" role="alert"></div>
+
+            <form id="reminderForm">
+              <input type="hidden" id="reminderId" />
+
+              <div class="form-group">
+                <label for="reminderPlant" class="form-label">Select Plant *</label>
+                <select id="reminderPlant" class="form-control" required>
+                  <option value="">Loading plants...</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="reminderActivity" class="form-label">Care Activity *</label>
+                <select id="reminderActivity" class="form-control" required>
+                  <option value="Watering">Watering</option>
+                  <option value="Fertilizing">Fertilizing</option>
+                  <option value="Pruning">Pruning</option>
+                  <option value="Leaf Cleaning">Leaf Cleaning</option>
+                  <option value="Repotting">Repotting</option>
+                  <option value="Custom">Custom Activity...</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="customActivityGroup" style="display: none;">
+                <label for="customActivityInput" class="form-label">Custom Activity Name *</label>
+                <input type="text" id="customActivityInput" class="form-control" placeholder="e.g. Mist Foliage, Check Pests" />
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="form-group">
+                  <label for="reminderDate" class="form-label">Due Date *</label>
+                  <input type="date" id="reminderDate" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="reminderTime" class="form-label">Due Time *</label>
+                  <input type="time" id="reminderTime" class="form-control" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="reminderRepeat" class="form-label">Repeat Frequency</label>
+                <select id="reminderRepeat" class="form-control">
+                  <option value="none">One-time (None)</option>
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="reminderNotes" class="form-label">Notes (Optional)</label>
+                <textarea id="reminderNotes" class="form-control" rows="2" placeholder="Dosage, water volume, or care instructions..."></textarea>
+              </div>
+
+              <button type="submit" id="saveReminderBtn" class="btn btn-primary btn-block">Create Reminder</button>
+            </form>
+          </section>
+
+          <!-- My Reminders List Panel -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">My Reminders</h2>
+              <span id="remindersCountLabel" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;"></span>
+            </div>
+
+            <div class="filter-tabs" id="reminderFilterTabs" style="margin-bottom: 18px;">
+              <button type="button" class="filter-tab active" data-filter="all">All</button>
+              <button type="button" class="filter-tab" data-filter="upcoming">Upcoming</button>
+              <button type="button" class="filter-tab" data-filter="due_today">Due Today</button>
+              <button type="button" class="filter-tab" data-filter="overdue">Overdue</button>
+              <button type="button" class="filter-tab" data-filter="completed">Completed</button>
+            </div>
+
+            <div id="remindersList" class="task-list">
+              <div class="loading-state"><span class="spinner"></span> Loading reminders...</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/reminders.js"></script>
+</body>
+</html>

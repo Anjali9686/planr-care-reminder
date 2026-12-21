@@ -1,0 +1,25 @@
+{
+  "name": "plant-care-reminder",
+  "version": "1.0.0",
+  "description": "PlantCare - Full-stack Plant Care Reminder Application",
+  "private": true,
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "test": "node backend/tests/e2e.test.js"
+  },
+  "keywords": [
+    "plant-care",
+    "reminder",
+    "express",
+    "sqlite",
+    "vanilla-js"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "nodemailer": "^10.6.8"
+  }
+}
