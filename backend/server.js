@@ -107,6 +107,10 @@ async function startServer() {
 
 if (require.main === module) {
   startServer().catch((err) => {
+    if (err.code === 'EADDRINUSE') {
+  console.log('Port already in use, server already running');
+  return;
+}
     console.error('Failed to start PlantCare server:', err);
     process.exit(1);
   });
