@@ -90,6 +90,14 @@ async function startServer() {
   const server = app.listen(port, () => {
     console.log(`PlantCare server running at http://localhost:${port}`);
   });
+  
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.log('Port already in use, already running');
+    return;
+  }
+  console.error(err);
+});
 
   const shutdown = () => {
     notificationService.stopScheduler();
