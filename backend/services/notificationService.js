@@ -2,13 +2,25 @@ const { getDb } = require('../config/database');
 const reminderQueries = require('../database/reminderQueries');
 const notificationQueries = require('../database/notificationQueries');
 const { getNowInTimezone } = require('./reminderService');
-const nodemailer = require('nodemailer');
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT || 587),
-  secure: false,
-  auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
-});
+const transporter = {
+  sendMail: async ({ to, subject, text }) => {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'api-key': process.env.BREVO_API_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        sender: { email: process.env.BREVO_SENDER_EMAIL },
+        to: [{ email: to }],
+        subject,
+        textContent: text
+      })
+    });
+    if (!res.ok) throw new Error('Brevo: ' + (await res.text()));
+  }
+};
+
 let schedulerTimer = null;
 let isProcessing = false;
 
