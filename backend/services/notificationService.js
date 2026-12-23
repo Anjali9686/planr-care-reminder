@@ -10,6 +10,7 @@ const transporter = {
         'api-key': process.env.BREVO_API_KEY,
         'Content-Type': 'application/json'
       },
+      body: JSON.stringify({
       sender: { name: 'PlantCare', email: process.env.BREVO_SENDER_EMAIL },
         
         to: [{ email: to }],
