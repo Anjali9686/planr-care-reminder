@@ -86,7 +86,7 @@ function getDateOffsetStr(daysOffset) {
 }
 
 async function ensureDemoAccount() {
-  const demoEmail = 'demo@plantcare.local';
+  const demoEmail = 'plantcare.reminder22@gmail.com';
   const existing = userQueries.findUserByEmail(demoEmail);
   if (existing) {
     return existing;
