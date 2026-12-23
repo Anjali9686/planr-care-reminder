@@ -1,7 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { DatabaseSync } = require('node:sqlite');
-
+const Database = require('libsql');
 let dbInstance = null;
 
 /**
@@ -33,9 +32,9 @@ function initDatabase() {
     }
   }
 
-  const db = new DatabaseSync(dbPath);
+  const db = process.env.TURSO_DATABASE_URL?
+  new Database(process.env.TURSO_DATABASE_URL, { authToken: process.env.TURSO_AUTH_TOKEN }) : new Database(dbPath);
   db.exec('PRAGMA foreign_keys = ON;');
-  db.exec('PRAGMA journal_mode = WAL;');
 
   const defaultTz = process.env.APP_TIMEZONE || 'Asia/Kolkata';
 
